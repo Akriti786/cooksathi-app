@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
 
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Pressable } from "react-native";
 
 import colors from "../constants/colors";
 import SearchBar from "../components/SearchBar";
@@ -57,6 +57,15 @@ export default function HomeScreen() {
         <Text style={styles.notification}>🔔</Text>
       </View>
 
+      <Pressable
+        style={styles.favoritesButton}
+        onPress={() => router.push("/favorites")}
+      >
+        <Text style={styles.favoritesButtonText}>
+          ❤️ My Favorites
+        </Text>
+      </Pressable>
+
       <Text style={styles.heading}>
         What do you want to cook?
       </Text>
@@ -80,8 +89,8 @@ export default function HomeScreen() {
             key={category.id}
             name={category.name}
             emoji={category.emoji}
-              onPress={() => router.push(
-                `/category/${category.name.toLowerCase()}`) }
+            onPress={() => router.push(
+              `/category/${category.name.toLowerCase()}`)}
           />
 
         ))}
@@ -186,6 +195,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.gray,
     marginTop: 8,
+  },
+
+  favoritesButton: {
+    backgroundColor: colors.white,
+    padding: 13,
+    borderRadius: 12,
+    marginTop: 20,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
+
+  favoritesButtonText: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: colors.primary,
   },
 
 });

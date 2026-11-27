@@ -4,34 +4,50 @@
 //   return <Stack />;
 // }
 
-
 import { Stack } from "expo-router";
+
+import {
+  FavoritesProvider,
+} from "../context/FavoritesContext";
 
 export default function RootLayout() {
   return (
-    <Stack>
 
-      <Stack.Screen
-        name="index"
-        options={{
-          title: "CookSathi",
-        }}
-      />
+    <FavoritesProvider>
 
-      <Stack.Screen
-        name="recipes/[id]"
-        options={{
-          headerShown: false,
-        }}
-      />
+      <Stack>
 
-      <Stack.Screen
-        name="category/[name]"
-        options={{
-          headerShown: false,
-        }}
-      />
+        <Stack.Screen
+          name="index"
+          options={{
+            title: "CookSathi",
+          }}
+        />
 
-    </Stack>
+        <Stack.Screen
+          name="recipes/[id]"
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="category/[name]"
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen
+          name="favorites"
+          options={{
+            headerShown: false,
+          }}
+        />
+
+      </Stack>
+
+    </FavoritesProvider>
+
   );
 }
